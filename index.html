@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MechByte - Platforma dla Branży Mechanicznej</title>
+    <style>
+        /* --- Google Fonts --- */
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap');
+
+        /* --- Reset & Global Styles --- */
+        :root {
+            --primary-color: #007BFF; /* Jasny niebieski */
+            --secondary-color: #00A896; /* Turkusowy/Zielony */
+            --dark-bg: #1a1a1a;
+            --light-bg: #242424;
+            --text-color: #EAEAEA;
+            --text-secondary: #B0B0B0;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--dark-bg);
+            color: var(--text-color);
+            line-height: 1.7;
+            overflow-x: hidden;
+            opacity: 0;
+            transition: opacity 1s ease-in-out;
+        }
+        
+        body.loaded {
+            opacity: 1;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        /* --- Header & Hero Section --- */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 4rem 2rem;
+        }
+
+        .hero .logo {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--text-color);
+            margin-bottom: 1rem;
+        }
+        
+        .hero .logo span {
+            color: var(--primary-color);
+        }
+
+        .hero h1 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            max-width: 800px;
+        }
+
+        .hero p.subtitle {
+            font-size: 1.2rem;
+            font-weight: 300;
+            color: var(--text-secondary);
+            max-width: 650px;
+            margin-bottom: 2.5rem;
+        }
+
+        /* --- Waitlist Form Section --- */
+        .waitlist-form {
+            width: 100%;
+            max-width: 550px;
+            background: var(--light-bg);
+            padding: 2rem;
+            border-radius: 12px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        .waitlist-form h2 {
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+            font-size: 1.5rem;
+        }
+        
+        #tally-embed-placeholder {
+            background-color: #333;
+            border: 2px dashed var(--primary-color);
+            border-radius: 8px;
+            min-height: 300px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 1rem;
+            color: var(--text-secondary);
+            font-style: italic;
+        }
+
+        /* --- Features Section --- */
+        .features {
+            padding: 6rem 0;
+            text-align: center;
+        }
+
+        .features h2 {
+            font-size: 2.5rem;
+            margin-bottom: 3rem;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .feature-card {
+            background: var(--light-bg);
+            padding: 2.5rem 2rem;
+            border-radius: 12px;
+            text-align: left;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .feature-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 35px rgba(0, 123, 255, 0.1);
+        }
+
+        .feature-card .icon {
+            font-size: 2.5rem;
+            color: var(--secondary-color);
+            margin-bottom: 1rem;
+        }
+
+        .feature-card h3 {
+            font-size: 1.4rem;
+            color: var(--primary-color);
+            margin-bottom: 0.5rem;
+        }
+
+        .feature-card p {
+            color: var(--text-secondary);
+        }
+
+        /* --- Footer --- */
+        footer {
+            text-align: center;
+            padding: 2rem 0;
+            border-top: 1px solid #333;
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+        }
+
+        /* --- Responsive Design --- */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.0rem;
+            }
+            .hero p.subtitle {
+                font-size: 1rem;
+            }
+            .features h2 {
+                font-size: 2rem;
+            }
+            .waitlist-form {
+                padding: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <main>
+        <section class="hero">
+            <div class="logo">Mech<span>Byte</span></div>
+            <h1>Znajdź Idealnego Partnera w Produkcji. <br> Szybciej niż kiedykolwiek.</h1>
+            <p class="subtitle">
+                Platforma, która łączy firmy z branży inżynierii mechanicznej, CNC i obróbki skrawaniem z klientami szukającymi podwykonawców i pracowników. Znajdź zlecenia, zaprezentuj swoje możliwości i rozwijaj biznes.
+            </p>
+
+            <div class="waitlist-form">
+                <h2>Dołącz do Listy Oczekujących!</h2>
+                <p style="color: var(--text-secondary); margin-bottom: 1.5rem; text-align: center;">Bądź pierwszy, który dowie się o starcie platformy i otrzyma dostęp do ekskluzywnych korzyści.</p>
+                
+                <!-- Wklej tutaj kod embed z Tally.so -->
+                <div id="tally-embed-placeholder">
+                    <iframe data-tally-src="https://tally.so/embed/Zjj7ro?alignLeft=1&hideTitle=1&transparentBackground=1&dynamicHeight=1" loading="lazy" width="100%" height="100" frameborder="0" marginheight="0" marginwidth="0" title="Bądź pierwszy, zapisz się!
+"></iframe>
+<script>var d=document,w="https://tally.so/widgets/embed.js",v=function(){"undefined"!=typeof Tally?Tally.loadEmbeds():d.querySelectorAll("iframe[data-tally-src]:not([src])").forEach((function(e){e.src=e.dataset.tallySrc}))};if("undefined"!=typeof Tally)v();else if(d.querySelector('script[src="'+w+'"]')==null){var s=d.createElement("script");s.src=w,s.onload=v,s.onerror=v,d.body.appendChild(s);}</script>
+                </div>
+                <!-- Koniec miejsca na kod Tally.so -->
+
+            </div>
+        </section>
+
+        <div class="container">
+            <section class="features">
+                <h2>Kluczowe Funkcjonalności</h2>
+                <div class="features-grid">
+                    <div class="feature-card">
+                        <div class="icon">⚙️</div>
+                        <h3>Wizytówki Firm</h3>
+                        <p>Stwórz profesjonalny profil swojej firmy, prezentując park maszynowy, specjalizacje i certyfikaty. Daj się znaleźć potencjalnym klientom.</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="icon">🔍</div>
+                        <h3>Wyszukiwarka Podwykonawców</h3>
+                        <p>Szybko i precyzyjnie znajduj firmy spełniające Twoje kryteria technologiczne, materiałowe i lokalizacyjne. Koniec z czasochłonnym szukaniem.</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="icon">📋</div>
+                        <h3>Giełda Zleceń i Ofert Pracy</h3>
+                        <p>Publikuj ogłoszenia o zleceniach produkcyjnych lub szukaj wykwalifikowanych pracowników. Centralne miejsce dla ofert z całej branży.</p>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2025 MechByte. Wszelkie prawa zastrzeżone.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Prosty skrypt do animacji pojawienia się strony
+        document.addEventListener('DOMContentLoaded', () => {
+            document.body.classList.add('loaded');
+        });
+    </script>
+
+</body>
+</html>
